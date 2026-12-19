@@ -1,0 +1,11 @@
+---
+- name: Create a file in target test directory
+  hosts: all
+  gather_facts: false
+  become: yes
+  tasks:
+    - name: Create an empty text file in /home/ubuntu/test
+      ansible.builtin.file:
+        path: /home/ubuntu/test/example.txt
+        state: touch
+        mode: '0644'
